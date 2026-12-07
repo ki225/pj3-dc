@@ -137,5 +137,10 @@ func ueFunc(cmd *cobra.Command, args []string) {
 
 func updateUeConfig(ueConfig *model.UeConfig, baseMsinInt int, baseUeTunnelDevice string, num, msinLength int) {
 	ueConfig.Ue.Msin = fmt.Sprintf("%0*d", msinLength, baseMsinInt+num)
-	ueConfig.Ue.UeTunnelDevice = fmt.Sprintf("%s%d", baseUeTunnelDevice, num)
+	tunnelIndex := num
+	if ueConfig.Ue.HasSecondPduSession() {
+		tunnelIndex = 2 * num
+		ueConfig.Ue.UeTunnelDevice2 = fmt.Sprintf("%s%d", baseUeTunnelDevice, tunnelIndex+1)
+	}
+	ueConfig.Ue.UeTunnelDevice = fmt.Sprintf("%s%d", baseUeTunnelDevice, tunnelIndex)
 }

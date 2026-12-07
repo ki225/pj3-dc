@@ -154,14 +154,13 @@ func forwardPacketToUe(gtpPacket []byte, ranDataPlaneServer *net.UDPConn, dlTeid
 	}
 
 	switch u := ue.(type) {
-	case *RanUe:
-		gnbLogger.GtpLog.Debugf("Loaded UE %s for DL TEID: %s", u.GetMobileIdentityIMSI(), teid)
-		dataPlaneAddress := u.GetDataPlaneAddress()
+	case *ranPduSession:
+		dataPlaneAddress := u.address()
 		if dataPlaneAddress == nil {
-			gnbLogger.GtpLog.Warnf("RAN UE %s data plane address not set yet, dropping packet", u.GetMobileIdentityIMSI())
+			gnbLogger.GtpLog.Warnf("RAN data plane address for DL TEID %s not set yet, dropping packet", teid)
 			return
 		}
-		n, err := ranDataPlaneServer.WriteToUDP(payload, dataPlaneAddress)
+		n, err := u.server.WriteToUDP(payload, dataPlaneAddress)
 		if err != nil {
 			gnbLogger.GtpLog.Warnf("Error writing GTP packet to RAN UE: %v", err)
 			return
