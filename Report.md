@@ -37,13 +37,15 @@ GitHub repository: [ki225/pj3-dc](https://github.com/ki225/pj3-dc)
 
 ## 雙 PDU session 做 DC 建立成功證明，包含 upf 與 ue 的 pcap 截圖
 
-DC 的 Xn 建立交握
+DC 的建立交握
+
+- 第 13、14 個封包是 Session ID `4` 的 NGAP Setup Request／Response。第 14 個封包由 master gNB 回給 AMF，裡面回報的 N3 位址是 master gNB 的 `10.0.1.2`。
 - 第 21 個封包是 master gNB（`10.0.1.2`）送往 secondary gNB（`10.0.1.4`）的 Xn Setup Request，裡面有 Session ID `5`
 - 第 23 個封包是 secondary 在同一條 TCP 連線上送回的 Xn Setup Response
 
 ![DC 建立時 master 與 secondary gNB 的 Xn 交握](images/xn-dual-ran.png)
 
-pdu session 建立 跟之前一樣
+下面的 NGAP 抓包顯示 Session `4` 和 `5` 各收到一個 Setup Response。Session `4` 回報 master 的 N3 位址 `10.0.1.2`，Session `5` 回報 secondary 的 N3 位址 `10.0.1.4`。
 
 ![雙 RAN 模式下兩條 session 的 NGAP Setup Request 與 Response](images/ngap-dual-ran.png)
 
